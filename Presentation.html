@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live QR Attendance System - Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .slide-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .slide {
+      width: 100%;
+      max-width: 1000px;
+      height: 100%;
+      max-height: 600px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      padding: 32px 40px;
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-title {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .slide-subtitle {
+      font-size: 20px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .slide ul {
+      margin-top: 10px;
+      padding-left: 20px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .tagline {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #111827cc;
+      color: #f9fafb;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .nav-btn:hover {
+      background: #0f172acc;
+    }
+
+    .slide-indicator {
+      position: fixed;
+      top: 12px;
+      right: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+      background: #111827b3;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    /* Color backgrounds for each slide */
+    .bg-1 { background: linear-gradient(135deg, #1d4ed8, #0ea5e9); }
+    .bg-2 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .bg-3 { background: linear-gradient(135deg, #0f172a, #4b5563); }
+    .bg-4 { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+    .bg-5 { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .bg-6 { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .bg-7 { background: linear-gradient(135deg, #1d4ed8, #06b6d4); }
+    .bg-8 { background: linear-gradient(135deg, #22c55e, #15803d); }
+
+    /* Title slide center text */
+    .title-main {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .title-sub {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .title-name {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slide-indicator" id="slideIndicator">Slide 1 / 8</div>
+
+<div class="slide-container">
+  <!-- Slide 1: Title -->
+  <section class="slide bg-1 active">
+    <div class="slide-title title-main">Live QR Attendance System</div>
+    <div class="slide-subtitle title-sub">HTML • CSS • JavaScript</div>
+    <div class="slide-subtitle">
+      QR-based live attendance using only front-end technologies.
+    </div>
+    <div class="title-name">Presented by: <b>Nithiya Sidhu</b></div>
+    <div class="tagline">Project Presentation</div>
+  </section>
+
+  <!-- Slide 2: Problem Statement -->
+  <section class="slide bg-2">
+    <div class="slide-title">Problem Statement</div>
+    <div class="slide-subtitle">Issues with traditional attendance systems:</div>
+    <ul>
+      <li>Manual attendance is slow and time-consuming</li>
+      <li>Proxy attendance (marking for friends) is possible</li>
+      <li>Attendance registers are difficult to maintain</li>
+      <li>Data is not easily available for analysis</li>
+    </ul>
+    <div class="tagline">Need for a faster and more secure attendance method</div>
+  </section>
+
+  <!-- Slide 3: Objectives -->
+  <section class="slide bg-3">
+    <div class="slide-title">Objectives</div>
+    <div class="slide-subtitle">Main goals of the project:</div>
+    <ul>
+      <li>Create a QR-based digital attendance system</li>
+      <li>Provide live attendance view to teachers</li>
+      <li>Use only HTML, CSS and JavaScript (no backend)</li>
+      <li>Store data temporarily using browser localStorage</li>
+    </ul>
+    <div class="tagline">Simple, fast, and easy to deploy</div>
+  </section>
+
+  <!-- Slide 4: Technologies Used -->
+  <section class="slide bg-4">
+    <div class="slide-title">Technologies Used</div>
+    <ul>
+      <li><b>HTML</b> – Structure of pages</li>
+      <li><b>CSS</b> – Styling and colorful UI</li>
+      <li><b>JavaScript</b> – Application logic</li>
+      <li><b>html5-qrcode</b> – Camera-based QR scanning</li>
+      <li><b>qrcode.js</b> – Generating QR codes for sessions</li>
+      <li><b>localStorage</b> – Storing attendance in the browser</li>
+    </ul>
+    <div class="tagline">Pure front-end implementation</div>
+  </section>
+
+  <!-- Slide 5: System Architecture -->
+  <section class="slide bg-5">
+    <div class="slide-title">System Architecture</div>
+    <div class="slide-subtitle">Overall flow of the application:</div>
+    <ul>
+      <li>Teacher logs in and generates a unique QR code (session)</li>
+      <li>QR code is displayed on the teacher screen</li>
+      <li>Students log in and scan the QR using their camera</li>
+      <li>Attendance is stored in localStorage for that session</li>
+      <li>Teacher portal reads and shows live attendance list</li>
+    </ul>
+    <div class="tagline">All logic runs inside the browser</div>
+  </section>
+
+  <!-- Slide 6: Features -->
+  <section class="slide bg-6">
+    <div class="slide-title">Key Features</div>
+    <ul>
+      <li><b>Teacher Portal:</b> Login, Generate QR, Live Attendance View</li>
+      <li><b>Student Portal:</b> Login, Camera Access, QR Scan</li>
+      <li>Prevents duplicate attendance for the same student</li>
+      <li>Date-wise report (sessions and count of students present)</li>
+      <li>Single-page implementation, easy to host anywhere</li>
+    </ul>
+    <div class="tagline">User-friendly for both teacher and students</div>
+  </section>
+
+  <!-- Slide 7: Demo Workflow -->
+  <section class="slide bg-7">
+    <div class="slide-title">Demo Workflow</div>
+    <ul>
+      <li>Teacher logs in with username <b>teacher</b> and generates QR</li>
+      <li>Student logs in as <b>student1</b> or <b>student2</b></li>
+      <li>Student allows camera access and scans the QR</li>
+      <li>Attendance is marked instantly in the system</li>
+      <li>Teacher screen shows updated live attendance list</li>
+      <li>Teacher can select a date to view session-wise summary</li>
+    </ul>
+    <div class="tagline">Simple and clear demo steps</div>
+  </section>
+
+  <!-- Slide 8: Advantages & Future Work -->
+  <section class="slide bg-8">
+    <div class="slide-title">Advantages & Future Enhancements</div>
+    <div class="slide-subtitle">Advantages:</div>
+    <ul>
+      <li>No need for backend or database</li>
+      <li>Fast and secure attendance process</li>
+      <li>Works on any device with a browser and camera</li>
+      <li>Can be hosted for free (GitHub Pages / Netlify)</li>
+    </ul>
+    <div class="slide-subtitle" style="margin-top:12px;">Future Enhancements:</div>
+    <ul>
+      <li>Cloud database integration for real storage</li>
+      <li>Admin panel with multiple classes and sections</li>
+      <li>Export attendance to Excel / PDF</li>
+      <li>Real-time syncing across teacher devices</li>
+    </ul>
+    <div class="tagline">Thank you! – By Nithiya Sidhu</div>
+  </section>
+</div>
+
+<!-- Navigation buttons -->
+<div class="nav-bar">
+  <button class="nav-btn" onclick="prevSlide()">⬅ Previous</button>
+  <button class="nav-btn" onclick="nextSlide()">Next ➡</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  const indicator = document.getElementById("slideIndicator");
+  let current = 0;
+
+  function showSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides[current].classList.remove("active");
+    current = index;
+    slides[current].classList.add("active");
+    indicator.textContent = "Slide " + (current + 1) + " / " + slides.length;
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) {
+      showSlide(current + 1);
+    }
+  }
+
+  function prevSlide() {
+    if (current > 0) {
+      showSlide(current - 1);
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") nextSlide();
+    if (e.key === "ArrowLeft") prevSlide();
+  });
+</script>
+</body>
+</html>
